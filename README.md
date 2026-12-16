@@ -1,5 +1,7 @@
 # matbakhna-api
 
+[![CI](https://github.com/fsc-student/matbakhna-api/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/fsc-student/matbakhna-api/actions/workflows/ci.yml)
+
 The backend of "مطبخنا", the demo recipe app of the Full Stack Course.
 Express 5, TypeScript, Zod and Prisma on PostgreSQL.
 
