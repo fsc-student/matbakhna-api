@@ -1,4 +1,3 @@
-# syntax=docker/dockerfile:1
 FROM mirror.gcr.io/library/node:26-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json prisma.config.ts ./
