@@ -18,7 +18,13 @@ export const recipesRepository = {
     return { data, total };
   },
   findById: (id: number) => prisma.recipe.findUnique({ where: { id } }),
-  create: (data: NewRecipe) => prisma.recipe.create({ data }),
-  update: (id: number, data: RecipePatch) => prisma.recipe.update({ where: { id }, data }),
+  // expand: write the old column (minutes) and the new one (prepTime)
+  create: (data: NewRecipe) =>
+    prisma.recipe.create({ data: { ...data, prepTime: data.minutes } }),
+  update: (id: number, data: RecipePatch) =>
+    prisma.recipe.update({
+      where: { id },
+      data: { ...data, ...(data.minutes !== undefined && { prepTime: data.minutes }) },
+    }),
   remove: (id: number) => prisma.recipe.delete({ where: { id } }),
 };

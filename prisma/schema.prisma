@@ -19,6 +19,7 @@ model Recipe {
   title       String
   category    Category
   minutes     Int
+  prepTime    Int?
   servings    Int
   ingredients String[]
   steps       String[]
