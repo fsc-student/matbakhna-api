@@ -37,3 +37,42 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo "ssh to the server, then docker compose pull and up -d"
+  staging:
+    needs: image
+    runs-on: ubuntu-latest
+    environment: staging
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: matbakhna
+          POSTGRES_PASSWORD: change-me
+          POSTGRES_DB: matbakhna
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U matbakhna"
+          --health-interval 5s --health-retries 10
+    env:
+      # practice database inside the job (placeholder password)
+      DATABASE_URL: postgresql://matbakhna:change-me@localhost:5432/matbakhna
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: echo "Deploying to $APP_URL"
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+      - run: echo "Database URL is $DATABASE_URL"
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      - name: Migrations (practice database)
+        run: npx prisma migrate deploy
+  production:
+    needs: staging
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - run: echo "Deploying to ${{ vars.APP_URL }}"
