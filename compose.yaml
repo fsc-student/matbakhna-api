@@ -1,0 +1,25 @@
+services:
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://matbakhna:change-me@db:5432/matbakhna
+    ports:
+      - "4000:4000"
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: matbakhna
+      POSTGRES_PASSWORD: change-me
+      POSTGRES_DB: matbakhna
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U matbakhna -d matbakhna"]
+      interval: 5s
+      retries: 10
+volumes:
+  pgdata:
