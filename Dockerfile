@@ -3,7 +3,8 @@ FROM node:26-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json prisma.config.ts ./
 COPY prisma ./prisma
-RUN npm ci
+# prisma generate (postinstall) only needs a URL shape, not a real database
+RUN DATABASE_URL=postgresql://build:build@localhost:5432/build npm ci
 
 FROM deps AS build
 COPY . .
