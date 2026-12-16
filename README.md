@@ -1,13 +1,30 @@
 # matbakhna-api
 
-[![CI](https://github.com/fsc-student/matbakhna-api/actions/workflows/ci.yml/badge.svg)](https://github.com/fsc-student/matbakhna-api/actions/workflows/ci.yml)
+The backend of "مطبخنا", the demo recipe app of the Full Stack Course.
+Express 5, TypeScript, Zod and Prisma on PostgreSQL.
 
-The API of Matbakhna, a learning project from a full stack course: Express 5, TypeScript, Prisma and PostgreSQL.
+## Run locally
+
+```bash
+cp .env.example .env
+docker compose up -d db
+npm install
+npm run db:migrate
+npm run db:seed
+npm run dev
+```
+
+The API listens on http://localhost:4000. Health check: `GET /api/v1/health`.
 
 ## Scripts
 
-- `npm run dev` - development server on port 4000
-- `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`
-- `docker compose up` - the API with PostgreSQL
+| Script | What it does |
+|---|---|
+| `npm run dev` | start with reload (tsx watch) |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript, no output |
+| `npm test` | Vitest |
+| `npm run build` | compile to `dist/` |
+| `npm start` | run `dist/server.js` |
 
-All secrets in this repository are placeholders (`change-me-...`).
+All data is fictional. Passwords in this repository are placeholders.

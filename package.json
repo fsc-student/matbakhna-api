@@ -1,41 +1,47 @@
 {
   "name": "matbakhna-api",
   "version": "1.0.0",
-  "description": "Matbakhna API: a learning project (Express, TypeScript, Prisma, PostgreSQL)",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "lint": "oxlint",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/server.js",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:seed": "tsx prisma/seed.ts",
     "postinstall": "prisma generate"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
-    "argon2": "^0.45.2",
+    "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "jose": "^6.3.1",
     "pg": "^8.23.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
     "@types/supertest": "^7.2.1",
-    "oxlint": "^1.98.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
     "prisma": "^7.10.1",
     "supertest": "^7.3.2",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2"
-  },
-  "private": true,
-  "type": "module"
+  }
 }

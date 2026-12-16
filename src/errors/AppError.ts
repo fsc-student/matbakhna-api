@@ -1,6 +1,20 @@
+export type ErrorCode = "VALIDATION_ERROR" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR";
+
+const statusByCode: Record<ErrorCode, number> = {
+  VALIDATION_ERROR: 400,
+  NOT_FOUND: 404,
+  CONFLICT: 409,
+  INTERNAL_ERROR: 500,
+};
+
 export class AppError extends Error {
-  constructor(public status: number, public code: string, message: string, public details: unknown[] = []) { super(message); }
+  readonly status: number;
+  constructor(
+    readonly code: ErrorCode,
+    message: string,
+    readonly details: unknown[] = [],
+  ) {
+    super(message);
+    this.status = statusByCode[code];
+  }
 }
-export class NotFoundError extends AppError { constructor(m: string) { super(404, "NOT_FOUND", m); } }
-export class UnauthorizedError extends AppError { constructor(m: string) { super(401, "UNAUTHORIZED", m); } }
-export class ConflictError extends AppError { constructor(m: string) { super(409, "CONFLICT", m); } }

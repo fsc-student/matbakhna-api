@@ -1,21 +1,21 @@
-# Build stage: install everything, generate the Prisma client, compile TypeScript
-FROM node:26-alpine AS build
+# syntax=docker/dockerfile:1
+FROM node:26-alpine AS deps
 WORKDIR /app
-COPY package*.json ./
+COPY package.json package-lock.json prisma.config.ts ./
 COPY prisma ./prisma
-COPY prisma.config.ts ./
 RUN npm ci
-COPY . .
-RUN npm run build
 
-# Runtime stage: production dependencies and the compiled code only
-FROM node:26-alpine
+FROM deps AS build
+COPY . .
+RUN npm run build && npm prune --omit=dev
+
+FROM node:26-alpine AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
-COPY package*.json ./
-RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
-COPY --from=build /app/dist ./dist
+COPY --from=build --chown=node:node /app/node_modules ./node_modules
+COPY --from=build --chown=node:node /app/dist ./dist
+COPY --from=build --chown=node:node /app/package.json ./
 USER node
 EXPOSE 4000
-HEALTHCHECK --interval=10s --timeout=3s CMD wget -qO- http://localhost:4000/api/v1/health || exit 1
+HEALTHCHECK --interval=30s --timeout=3s CMD wget -qO- http://localhost:4000/api/v1/health || exit 1
 CMD ["node", "dist/server.js"]

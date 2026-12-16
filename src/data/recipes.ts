@@ -1,0 +1,28 @@
+import type { RecipeInput } from "../schemas/recipe.schema.js";
+
+export const recipes: RecipeInput[] = [
+  { title: "حمّص", category: "appetizers", minutes: 20, servings: 4,
+    ingredients: ["حمّص حب مسلوق", "طحينة", "ليمون", "ثوم", "ملح"],
+    steps: ["اطحنوا الحمّص", "زيدوا الطحينة والليمون والثوم", "زيّنوا بزيت الزيتون"] },
+  { title: "فتّوش", category: "appetizers", minutes: 15, servings: 4,
+    ingredients: ["خس", "بندورة", "خيار", "خبز محمّص", "دبس رمّان"],
+    steps: ["قطّعوا الخضرة", "حمّصوا الخبز", "اخلطوا مع الصلصة"] },
+  { title: "كبّة", category: "mains", minutes: 60, servings: 6,
+    ingredients: ["برغل", "لحمة مفرومة", "بصل", "صنوبر", "بهارات"],
+    steps: ["حضّروا العجينة", "حضّروا الحشوة", "شكّلوا واقلوا أو اخبزوا"] },
+  { title: "مقلوبة", category: "mains", minutes: 75, servings: 6,
+    ingredients: ["رز", "باذنجان", "دجاج", "بهارات"],
+    steps: ["اقلوا الباذنجان", "رتّبوا الطبقات", "اطبخوا واقلبوا الطنجرة"] },
+  { title: "شيش طاووق", category: "mains", minutes: 40, servings: 4,
+    ingredients: ["صدر دجاج", "لبن", "ثوم", "ليمون", "بهارات"],
+    steps: ["تبّلوا الدجاج", "اتركوه ساعة", "اشووه على النار"] },
+  { title: "كنافة", category: "desserts", minutes: 50, servings: 8,
+    ingredients: ["عجينة كنافة", "جبنة حلوة", "سمنة", "قطر"],
+    steps: ["افردوا العجينة بالسمنة", "زيدوا الجبنة", "اخبزوا وزيدوا القطر"] },
+  { title: "مهلبية", category: "desserts", minutes: 25, servings: 6,
+    ingredients: ["حليب", "نشا", "سكر", "ماء ورد"],
+    steps: ["اخلطوا الحليب والنشا والسكر", "حرّكوا على النار", "بردّوها بالبراد"] },
+  { title: "متبّل", category: "appetizers", minutes: 30, servings: 4,
+    ingredients: ["باذنجان مشوي", "طحينة", "لبن", "ثوم", "ليمون"],
+    steps: ["اشووا الباذنجان", "قشّروه واهرسوه", "اخلطوه مع الباقي"] },
+];
