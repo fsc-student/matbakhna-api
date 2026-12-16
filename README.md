@@ -27,4 +27,13 @@ The API listens on http://localhost:4000. Health check: `GET /api/v1/health`.
 | `npm run build` | compile to `dist/` |
 | `npm start` | run `dist/server.js` |
 
+## Reviews
+
+| Method | Path | Notes |
+|---|---|---|
+| `GET` | `/api/v1/recipes/:id/reviews` | newest first |
+| `POST` | `/api/v1/recipes/:id/reviews` | body: `author`, `rating` (1 to 5), `comment` |
+
+The API tests in `tests/api/reviews.test.ts` run against a real PostgreSQL test database (`DATABASE_URL`), never the development one.
+
 All data is fictional. Passwords in this repository are placeholders.
